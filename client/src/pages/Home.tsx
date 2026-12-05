@@ -7,6 +7,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Code2,
+  Coffee,
   ExternalLink,
   Github,
   Instagram,
@@ -15,7 +16,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FraudCard3D } from "../components/FraudCard3D";
 import { SpeedGaugeScene } from "../components/SpeedGaugeScene";
 import { MLPipelineScene } from "../components/MLPipelineScene";
@@ -142,6 +143,42 @@ const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/_ayazathar", icon: Instagram },
   { label: "Email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=ayaz.athar.44@gmail.com", icon: Mail },
 ];
+
+function BuyMeACoffeeButton() {
+  const embedRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const embed = embedRef.current;
+    if (!embed) return;
+
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js";
+    script.type = "text/javascript";
+    Object.assign(script.dataset, {
+      name: "bmc-button",
+      slug: "ayazathar",
+      color: "#000000",
+      emoji: "",
+      font: "Cookie",
+      text: "Buy me a coffee",
+      outlineColor: "#ffffff",
+      fontColor: "#ffffff",
+      coffeeColor: "#FFDD00",
+    });
+    embed.appendChild(script);
+
+    return () => embed.replaceChildren();
+  }, []);
+
+  return (
+    <div className="coffee-button">
+      <div className="coffee-embed" ref={embedRef} />
+      <a className="button button-quiet coffee-fallback" href="https://www.buymeacoffee.com/ayazathar" target="_blank" rel="noreferrer">
+        <Coffee size={16} aria-hidden="true" /> Buy me a coffee
+      </a>
+    </div>
+  );
+}
 
 function SectionMarker({ number, label }: { number: string; label: string }) {
   return (
@@ -353,6 +390,7 @@ export default function Home() {
             <div className="social-list" aria-label="Social links">
               {socialLinks.map(({ label, href, icon: Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer"><Icon size={15} /> {label}</a>)}
             </div>
+            <BuyMeACoffeeButton />
           </div>
         </section>
       </main>
